@@ -295,6 +295,19 @@
     .result-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:16px}
     .copy-status{min-height:1.6em;margin:12px 0 0;color:var(--teal-dark);font-weight:900}
 
+    .order-steps{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+    .order-steps li{display:flex;gap:13px;align-items:flex-start;font-weight:800}
+    .order-steps .step-num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mustard);color:var(--ink);font-weight:900}
+    .order-steps small{display:block;color:rgba(255,255,255,.72);font-weight:600}
+    .order-number-card{margin-top:18px;padding:20px;border-radius:18px;background:var(--ink);color:#fff;text-align:center}
+    .order-number-card span{display:block;color:#ffd36e;font-size:.85rem;font-weight:900;letter-spacing:.14em}
+    .order-number-card strong{display:block;margin-top:6px;font-size:clamp(1.45rem,5vw,2.1rem);letter-spacing:.06em;word-break:break-all}
+    .order-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+    .order-summary div{padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+    .order-summary span{display:block;color:var(--muted);font-size:.82rem;font-weight:900}
+    .order-summary strong{display:block;margin-top:3px;line-height:1.4}
+    @media (max-width:640px){.order-summary{grid-template-columns:1fr}}
+
     .faq-list{display:grid;gap:14px;max-width:900px}
     details{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 26px rgba(146,90,32,.07);overflow:hidden}
     summary{cursor:pointer;padding:21px 24px;font-weight:900;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center}
@@ -372,7 +385,7 @@
         <a href="#simulator">調校模擬</a>
         <a href="#scenarios">使用情境</a>
         <a href="#faq">常見問題</a>
-        <a class="btn btn-primary btn-small" href="#inquiry">填寫詢問單</a>
+        <a class="btn btn-primary btn-small" href="#inquiry">填寫訂購單</a>
       </nav>
     </div>
   </header>
@@ -394,12 +407,12 @@
             <span class="chip">雙載長途</span>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#inquiry">詢問是否適合我的車
+            <a class="btn btn-primary" href="#inquiry">立即訂購
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a class="btn btn-light" href="#simulator">先玩調校模擬</a>
           </div>
-          <p class="hero-note">售價與適用車款會在確認你的車型後告知；確認前不需要付款。</p>
+          <p class="hero-note">填寫訂購單會產生訂單編號，複製傳給賣家後，由賣家確認適用性與售價；確認前不需要付款。</p>
         </div>
       </div>
     </section>
@@ -718,7 +731,7 @@
         <div class="section-head reveal">
           <div class="section-kicker">Tuning Logic</div>
           <h2 id="tuning-title">調校三步到位</h2>
-          <p>詢問時提供體重、是否常雙載與主要騎乘型態，就能更有效率地確認適用性與初步設定方向。</p>
+          <p>訂購時提供體重、是否常雙載與主要騎乘型態，就能更有效率地確認適用性與初步設定方向。</p>
         </div>
         <div class="tuning reveal">
           <article>
@@ -746,28 +759,29 @@
     <section class="inquiry-section" id="inquiry" aria-labelledby="inquiry-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <div class="section-kicker">Ask ApexRide Pro</div>
-          <h2 id="inquiry-title">先確認適合你的車，<br />再決定要不要買。</h2>
-          <p>填寫車款、年份與騎乘需求，產生一段完整詢問內容。售價、適用性與後續安排，會在確認後再告知。</p>
+          <div class="section-kicker">Order ApexRide Pro</div>
+          <h2 id="inquiry-title">填寫訂購單，<br />產生你的訂單編號。</h2>
+          <p>填好車款、數量與收件資料後，系統會產生一組訂單編號。把完整訂單複製傳給賣家，賣家確認適用性、售價與出貨安排後再聯繫你，確認前不用付款。</p>
         </div>
 
         <div class="inquiry-grid">
           <aside class="inquiry-intro reveal">
-            <h3>詢問前，準備這三件事</h3>
-            <ol>
-              <li>你的品牌、車型與出廠年份</li>
-              <li>主要騎乘型態：通勤、山路或雙載</li>
-              <li>騎士體重，以及是否經常雙載</li>
+            <h3>訂購流程</h3>
+            <ol class="order-steps">
+              <li><span class="step-num">1</span><span>填寫訂購單<small>車款、數量、收件資料與騎乘需求</small></span></li>
+              <li><span class="step-num">2</span><span>產生訂單編號<small>按下按鈕後，編號會顯示在訂單最上方</small></span></li>
+              <li><span class="step-num">3</span><span>複製傳給賣家<small>把完整訂單貼到你與賣家原本的對話裡</small></span></li>
+              <li><span class="step-num">4</span><span>賣家確認後聯繫<small>確認適用性、售價與出貨安排，確認前不用付款</small></span></li>
             </ol>
             <div class="notice">
-              這個靜態頁面不會把資料送出或保存。按下「產生詢問內容」後，請複製文字，再透過你與賣家原本的聯繫方式傳送。
+              這個頁面不會自動把訂單送出或保存。產生訂單編號後，請務必複製完整訂單傳給賣家，賣家收到才算完成訂購送出。
             </div>
           </aside>
 
           <form class="poster-card reveal" id="inquiryForm" novalidate>
             <div class="form-grid">
               <div class="field">
-                <label for="name">姓名 <span>*</span></label>
+                <label for="name">訂購人／收件人姓名 <span>*</span></label>
                 <input id="name" name="name" autocomplete="name" placeholder="例如：王小明" required />
                 <span class="error" id="nameError">請填寫姓名。</span>
               </div>
@@ -789,6 +803,12 @@
                   <option>Email</option>
                   <option>社群私訊</option>
                 </select>
+              </div>
+              <div class="field full">
+                <label for="address">收件地址 <span>*</span></label>
+                <input id="address" name="address" autocomplete="street-address" placeholder="例如：台北市大安區信義路四段 1 號" required />
+                <small>賣家確認適用性、售價與出貨方式後，才會安排寄送。</small>
+                <span class="error" id="addressError">請填寫收件地址。</span>
               </div>
               <div class="field">
                 <label for="bike">車款（品牌／車型） <span>*</span></label>
@@ -812,7 +832,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="quantity">想詢問數量</label>
+                <label for="quantity">訂購數量</label>
                 <input id="quantity" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric" />
                 <span class="error" id="quantityError">數量至少為 1。</span>
               </div>
@@ -847,23 +867,33 @@
               </div>
               <div class="field full">
                 <label for="notes">備註</label>
-                <textarea id="notes" name="notes" placeholder="例如：平日通勤約 30 公里，週末偶爾跑山；想先確認適用車款與售價。"></textarea>
+                <textarea id="notes" name="notes" placeholder="例如：平日通勤約 30 公里，週末偶爾跑山；希望賣家先確認適用車款與售價。"></textarea>
               </div>
             </div>
 
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit">產生詢問內容</button>
+              <button class="btn btn-primary" type="submit">產生訂單編號</button>
               <button class="btn btn-light" type="reset">清除重填</button>
             </div>
 
             <div class="result" id="resultPanel" aria-live="polite">
-              <h3>你的詢問內容已整理好</h3>
-              <p>複製下方文字，傳給賣家即可。資料只會留在你目前的瀏覽器頁面，不會自動送出。</p>
-              <label for="resultText" style="font-weight:900">詢問內容</label>
+              <h3>訂單已產生，請複製傳給賣家</h3>
+              <p>這是你的訂單編號。複製下方完整訂單，貼到你與賣家原本的對話裡傳送；賣家會依編號確認適用性、售價與出貨安排，確認前不用付款。</p>
+              <div class="order-number-card">
+                <span>訂單編號 ORDER NO.</span>
+                <strong id="resultOrderNumber">—</strong>
+              </div>
+              <div class="order-summary">
+                <div><span>訂購商品</span><strong>ApexRide Pro 後避震器</strong></div>
+                <div><span>訂購數量</span><strong id="resultQuantity">—</strong></div>
+                <div><span>金額／狀態</span><strong>待賣家確認售價</strong></div>
+              </div>
+              <label for="resultText" style="display:block;margin-top:20px;font-weight:900">完整訂單內容</label>
               <textarea id="resultText" readonly></textarea>
               <div class="result-actions">
-                <button class="btn btn-teal" id="copyButton" type="button">複製詢問內容</button>
-                <button class="btn btn-light" id="downloadButton" type="button">下載文字檔</button>
+                <button class="btn btn-teal" id="copyButton" type="button">複製完整訂單</button>
+                <button class="btn btn-light" id="copyOrderNumberButton" type="button">只複製訂單編號</button>
+                <button class="btn btn-light" id="downloadButton" type="button">下載訂單文字檔</button>
               </div>
               <p class="copy-status" id="copyStatus" role="status"></p>
             </div>
@@ -880,15 +910,15 @@
         </div>
         <div class="faq-list">
           <details class="reveal">
-            <summary>為什麼沒有直接標出售價？</summary>
-            <p>ApexRide Pro 需先確認車款適用性，因此目前採「詢問後確認」方式。確認適用性與售價後，再決定是否購買；確認前不需要付款。</p>
+            <summary>為什麼訂購單沒有直接顯示金額？</summary>
+            <p>ApexRide Pro 需先確認車款適用性，因此目前採「訂購後由賣家確認」方式。賣家確認適用性、售價與出貨安排後會再聯繫你；確認前不需要付款。</p>
           </details>
           <details class="reveal">
             <summary>怎麼知道我的車能不能裝？</summary>
             <p>提供品牌、車型與出廠年份後，由賣家確認適用性。若不適用，也應主動告知，避免你白等或買錯。</p>
           </details>
           <details class="reveal">
-            <summary>為什麼詢問時要填體重與雙載習慣？</summary>
+            <summary>為什麼訂購時要填體重與雙載習慣？</summary>
             <p>預載與 SAG 需要依負載設定。騎士體重、裝備與是否常雙載，都會影響避震器靜態下沉量與可用行程。</p>
           </details>
           <details class="reveal">
@@ -896,8 +926,8 @@
             <p>壓側控制避震器被壓下去的速度，影響坑洞吸收、煞車與過彎支撐；伸側控制壓縮後回彈的速度，影響餘波、彈跳與連續坑洞是否沉底。</p>
           </details>
           <details class="reveal">
-            <summary>填完詢問單就完成下單了嗎？</summary>
-            <p>還沒有。這個頁面只幫你整理詢問內容，不會送出、保存或建立訂單。請複製內容傳給賣家，待對方確認售價、適用性與後續安排後，再完成購買。</p>
+            <summary>產生訂單編號就完成訂購了嗎？</summary>
+            <p>還差最後一步。這個頁面會產生訂單編號與完整訂單內容，但不會自動送出或保存。請複製完整訂單傳給賣家，賣家收到後會依編號確認售價、適用性與出貨安排，再聯繫你完成後續。</p>
           </details>
         </div>
       </div>
@@ -908,9 +938,9 @@
         <div>
           <div class="section-kicker" style="color:#fff3c4">ApexRide Pro</div>
           <h2 id="closing-title">結構決定性能，數據定義路感。</h2>
-          <p>重新定義你的每一次啟程。先告訴我們你的車款與騎乘習慣，確認適不適合，再一起找到屬於你的節奏。</p>
+          <p>重新定義你的每一次啟程。填寫訂購單產生訂單編號，複製傳給賣家確認適用性與售價，一起找到屬於你的節奏。</p>
         </div>
-        <a class="btn btn-light" href="#inquiry">填寫詢問單
+        <a class="btn btn-light" href="#inquiry">填寫訂購單
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -924,7 +954,7 @@
         <a href="#features">產品特色</a>
         <a href="#structure">結構解構</a>
         <a href="#simulator">調校模擬</a>
-        <a href="#inquiry">詢問單</a>
+        <a href="#inquiry">訂購單</a>
         <a href="#faq">常見問題</a>
       </nav>
     </div>
@@ -1105,7 +1135,12 @@
       var form = document.getElementById("inquiryForm");
       var resultPanel = document.getElementById("resultPanel");
       var resultText = document.getElementById("resultText");
+      var resultOrderNumber = document.getElementById("resultOrderNumber");
+      var resultQuantity = document.getElementById("resultQuantity");
       var copyStatus = document.getElementById("copyStatus");
+      var currentOrderNumber = "";
+      var currentOrderFingerprint = "";
+      var currentOrderDate = "";
 
       function value(id) {
         return document.getElementById(id).value.trim();
@@ -1128,6 +1163,7 @@
         var quantity = Number(value("quantity"));
 
         valid = setError("name", value("name").length < 1) && valid;
+        valid = setError("address", value("address").length < 6) && valid;
         valid = setError("phone", phoneDigits.length < 8 || phoneDigits.length > 15) && valid;
         valid = setError("email", email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && valid;
         valid = setError("bike", value("bike").length < 2) && valid;
@@ -1137,11 +1173,26 @@
         return valid;
       }
 
-      ["name", "phone", "email", "bike", "year", "weight", "quantity"].forEach(function (id) {
+      ["name", "phone", "email", "address", "bike", "year", "weight", "quantity"].forEach(function (id) {
         document.getElementById(id).addEventListener("input", function () {
           if (document.getElementById(id).getAttribute("aria-invalid") === "true") validate();
         });
       });
+
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+      function generateOrderNumber(now) {
+        var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+        var suffix = "";
+        if (window.crypto && window.crypto.getRandomValues) {
+          var bytes = new Uint8Array(6);
+          window.crypto.getRandomValues(bytes);
+          for (var i = 0; i < bytes.length; i++) suffix += chars[bytes[i] % chars.length];
+        } else {
+          for (var j = 0; j < 6; j++) suffix += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return "ARP-" + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + "-" + suffix;
+      }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -1153,18 +1204,36 @@
           return;
         }
 
+        var orderFields = ["name", "phone", "email", "contactPref", "address", "bike", "year",
+          "ridingType", "quantity", "weight", "pillion", "pillionWeight", "currentIssue", "notes"];
+        var fingerprint = orderFields.map(function (id) { return value(id); }).join("|");
+        if (!currentOrderNumber || fingerprint !== currentOrderFingerprint) {
+          var now = new Date();
+          currentOrderNumber = generateOrderNumber(now);
+          currentOrderFingerprint = fingerprint;
+          currentOrderDate = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) +
+            " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+        }
+
         var lines = [
-          "【ApexRide Pro 購買詢問】",
+          "【ApexRide Pro 訂購單】",
+          "訂單編號：" + currentOrderNumber,
+          "訂購日期：" + currentOrderDate,
+          "訂單狀態：待賣家確認適用性、售價與出貨安排（確認前不用付款）",
           "",
-          "姓名：" + value("name"),
+          "訂購商品：ApexRide Pro 智慧流速雙向可調機車後避震器",
+          "訂購數量：" + value("quantity"),
+          "金額：待賣家確認售價後告知",
+          "",
+          "訂購人／收件人：" + value("name"),
           "手機：" + value("phone"),
           "Email：" + (value("email") || "未提供"),
           "偏好聯繫方式：" + value("contactPref"),
+          "收件地址：" + value("address"),
           "",
           "車款：" + value("bike"),
           "出廠年份：" + value("year"),
           "主要騎乘型態：" + value("ridingType"),
-          "想詢問數量：" + value("quantity"),
           "",
           "騎士體重：" + value("weight") + " kg",
           "是否經常雙載：" + value("pillion"),
@@ -1172,9 +1241,11 @@
           "目前最困擾的路感：" + value("currentIssue"),
           "備註：" + (value("notes") || "無"),
           "",
-          "想先確認：我的車款是否適用、售價，以及後續購買與出貨安排。謝謝！"
+          "請賣家依訂單編號 " + currentOrderNumber + " 確認：我的車款是否適用、售價，以及付款與出貨安排。謝謝！"
         ];
 
+        resultOrderNumber.textContent = currentOrderNumber;
+        resultQuantity.textContent = value("quantity") + " 組";
         resultText.value = lines.join("\n");
         resultPanel.classList.add("show");
         resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1184,18 +1255,21 @@
         window.setTimeout(function () {
           resultPanel.classList.remove("show");
           resultText.value = "";
+          resultOrderNumber.textContent = "—";
+          resultQuantity.textContent = "—";
+          currentOrderNumber = "";
+          currentOrderFingerprint = "";
+          currentOrderDate = "";
           copyStatus.textContent = "";
-          ["name", "phone", "email", "bike", "year", "weight", "quantity"].forEach(function (id) {
+          ["name", "phone", "email", "address", "bike", "year", "weight", "quantity"].forEach(function (id) {
             setError(id, false);
           });
         }, 0);
       });
 
-      document.getElementById("copyButton").addEventListener("click", function () {
-        if (!resultText.value) return;
-        function done() {
-          copyStatus.textContent = "已複製，可以貼到訊息裡傳給賣家了。";
-        }
+      function copyText(text, successMessage) {
+        if (!text) return;
+        function done() { copyStatus.textContent = successMessage; }
         function fallback() {
           resultText.focus();
           resultText.select();
@@ -1207,10 +1281,20 @@
           }
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(resultText.value).then(done).catch(fallback);
-        } else {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else if (text === resultText.value) {
           fallback();
+        } else {
+          copyStatus.textContent = "請長按上方訂單編號手動複製。";
         }
+      }
+
+      document.getElementById("copyButton").addEventListener("click", function () {
+        copyText(resultText.value, "完整訂單已複製，可以貼到訊息裡傳給賣家了。");
+      });
+
+      document.getElementById("copyOrderNumberButton").addEventListener("click", function () {
+        copyText(currentOrderNumber, "訂單編號 " + currentOrderNumber + " 已複製。");
       });
 
       document.getElementById("downloadButton").addEventListener("click", function () {
@@ -1219,12 +1303,12 @@
         var url = URL.createObjectURL(blob);
         var link = document.createElement("a");
         link.href = url;
-        link.download = "apexride-pro-inquiry.txt";
+        link.download = "apexride-pro-order-" + (currentOrderNumber || "order") + ".txt";
         document.body.appendChild(link);
         link.click();
         link.remove();
         window.setTimeout(function () { URL.revokeObjectURL(url); }, 500);
-        copyStatus.textContent = "文字檔已下載。";
+        copyStatus.textContent = "訂單文字檔已下載，檔名包含你的訂單編號。";
       });
     })();
   </script>
